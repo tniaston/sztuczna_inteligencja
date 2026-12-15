@@ -1,0 +1,33 @@
+Wszechstronny asystent AI w terminalu
+klucz_api: znajduje się w wiadomości na Librusie
+1. Do czego służy ten program?
+Skrypt uruchamia wielozadaniowego asystenta AI bezpośrednio w konsoli. Możesz zadać mu niemal dowolne pytanie – od prośby o wyliczenie średniej ocen, przez wyszukanie i naprawę błędów w kodzie, aż po wsparcie w bardziej skomplikowanych problemach. Co ważne, przy pytaniach o średnią ocen model nie szacuje wyniku „w pamięci”, lecz automatycznie wywołuje napisaną w Pythonie funkcję, co gwarantuje stuprocentową precyzję obliczeń.
+2. Wykorzystane technologie:
+• Python – bazowy język, w którym napisano aplikację.
+• Biblioteka google-genai – narzędzie integrujące skrypt z modelami językowymi Google Gemini.
+3. Zasada działania (krok po kroku):
+• Autoryzacja w API: Skrypt nawiązuje połączenie z usługami Google, wykorzystując klucz API (genai.Client).
+• Funkcja oblicz_srednia_ocen(oceny): Zdefiniowana w Pythonie funkcja przyjmuje listę liczb, sumuje je, dzieli przez ich liczbę i zaokrągla wynik do dwóch miejsc po przecinku (w przypadku pustej listy zwraca 0.0).
+• Inicjalizacja sesji czatu (client.chats.create): Program otwiera okno konwersacji z AI i przekazuje mu dostęp do powyższej funkcji (tools=[oblicz_srednia_ocen]). Dzięki temu asystent prowadzi swobodną rozmowę, ale w momencie wykrycia pytania o oceny sam sięga po dedykowany kalkulator.
+• Pętla while True: Utrzymuje program w ciągłej gotowości, zachowuje historię konwersacji i oczekuje na kolejne polecenia użytkownika. Wpisanie komendy wyjscie, exit lub quit przerywa działanie aplikacji.
+4. Przykładowy przebieg rozmowy:
+text
+Agent gotowy! Wpisz 'wyjscie', aby zakonczyc.
+
+Ty: Hej, policz mi średnią z ocen: 4, 5, 3.5
+Agent: Średnia z ocen 4, 5 oraz 3.5 wynosi **4,17**.
+
+Ty: Znajdź błąd w tym kodzie: for i in range(5) print(i)
+Agent: Błąd polega na **braku dwukropka (`:`)** na końcu linijki pętli `for`. W języku Python po definicji pętli wymagany jest dwukropek, a instrukcje wewnątrz pętli powinny znajdować się w nowej linii i być wcięte (chociaż zapis w jednej linii po dwukropku jest również dopuszczalny).
+
+Poprawny kod:
+python
+for i in range(5):
+    print(i)
+
+lub w jednej linii:
+python
+for i in range(5): print(i)
+
+text
+Ty: wyjscie
